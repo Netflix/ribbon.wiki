@@ -14,6 +14,13 @@ h2. Cloud enabled
 
 Ribbon provides features that are designed and battle proven for cloud environment. It has knowledge of the "zone" (EC2 term, similar to "rack" in a data center) and can be tuned to filter the servers based on the zone. For example, the "zone affinity" setting enables the load balancer to only return the servers in the same zone, thus reducing the cost of cross zone traffic and speeding up the response time. It can be also detect the overall health of a zone and can be configured to dynamically avoid the worst zone as a whole.
 
+h2. Integration of the client with the load balancers
 
+Ribbon provides the interface and abstract class that integrates the load balancer with the client. It includes a REST client in ribbon-httpclient sub project. You can implement your own client that utilizes the load balancers with ease.
+
+h2. Configuration based client factory
+
+Ribbon utilizes Archaius to provide an easy way to create instances of load balancers and clients from its configuration based client factory. All you need to do is to set properties with Archaius and call a simple API in ClientFactory.
+ 
 
 
