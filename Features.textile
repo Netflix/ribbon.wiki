@@ -1,4 +1,3 @@
-
 h2. Multiple and pluggable load balancing mechanisms
 
 Ribbon supports round robin, response time weighted and random load balancing mechanisms out of the box. It can be further extended by plug in a customized rule.
@@ -6,4 +5,8 @@ Ribbon supports round robin, response time weighted and random load balancing me
 h2. Integration with service discovery
 
 Ribbon includes load balancers that are capable of service discovery in a dynamic environment. All you need to do is to implement an interface that returns a list of servers. Integration with Eureka based service discovery is provided in ribbon-eureka.
+
+h2. Built-in failure resiliency
+
+Ribbon can dynamically determine the liveness of servers through the IPing interface and skip servers that are no longer alive. It can further filter the servers based on the circuit breaker pattern.
 
