@@ -10,3 +10,9 @@ h2. Built-in failure resiliency
 
 Ribbon can dynamically determine the liveness of servers through the IPing interface and skip servers that are no longer alive. It can further filter the servers based on the circuit breaker pattern.
 
+h2. Cloud enabled
+
+Ribbon provides features that are designed and battle proven for cloud environment. It has knowledge of the "zone" (EC2 term, similar to "rack" in a data center) and can be tuned to filter the servers based on the zone. For example, the "zone affinity" setting enables the load balancer to only return the servers in the same zone, thus reducing the cost of cross zone traffic and speeding up the response time. It can be also configured to dynamically avoid a zone as a whole when it is heavily congested or likely in outage.
+
+
+
