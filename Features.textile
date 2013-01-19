@@ -20,7 +20,7 @@ Ribbon provides the interface and abstract class that integrates the load balanc
 
 h2. Configuration based client factory
 
-Ribbon utilizes Archaius to provide an easy way to create instances of load balancers and clients from its configuration based client factory. All you need to do is to set properties with Archaius and call a simple API in ClientFactory.
+Ribbon utilizes Archaius to provide an easy way to create instances of load balancers and clients from its configuration based client factory. All you need to do is to define properties with Archaius and call a simple API in ClientFactory.
  
 
 
