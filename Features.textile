@@ -12,7 +12,11 @@ Ribbon can dynamically determine the liveness of servers through the IPing inter
 
 h2. Cloud enabled
 
-Ribbon provides features that are designed and battle proven for cloud environment. It has knowledge of the "zone" (EC2 term, similar to "rack" in a data center) and can be tuned to filter the servers based on the zone. For example, the "zone affinity" setting enables the load balancer to only return the servers in the same zone, thus reducing the cost of cross zone traffic and speeding up the response time. It can be also detect the overall health of a zone and can be configured to dynamically avoid the worst zone as a whole.
+Ribbon provides features that are designed and battle proven for cloud environment. 
+
+It has knowledge of the "zone" (EC2 term, similar to "rack" in a data center) and can be tuned to filter the servers based on the zone. For example, the "zone affinity" setting enables the load balancer to only return the servers in the same zone, thus reducing the cost of cross zone traffic and speeding up the response time. It can be also detect the overall health of a zone and can be configured to dynamically avoid the worst zone as a whole.
+
+To deal with the "cold start" problem observed in cloud, Ribbon can "warm up" network connections with target servers before real requests coming in.
 
 h2. Clients integrated with load balancers
 
