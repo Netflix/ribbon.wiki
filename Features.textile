@@ -1,6 +1,6 @@
 h2. Multiple and pluggable load balancing mechanisms
 
-Ribbon supports round robin, response time weighted and random load balancing mechanisms out of the box. It can be further extended by plug in a customized rule.
+Ribbon provides rule based load balancing. It supports round robin, response time weighted and random load balancing mechanisms out of the box. It can be further extended by plug in a different rule.
 
 h2. Integration with service discovery
 
