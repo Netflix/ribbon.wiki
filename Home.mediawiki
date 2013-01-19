@@ -1,0 +1,3 @@
+Welcome to the ribbon wiki!
+
+Ribbon includes the Netflix' client side load balancers for middle tier services and a REST based client. Ribbon plays an critical role in supporting inter process communication in the cloud.
