@@ -1,8 +1,6 @@
-h2. Getting Started
-
 The simplest way to get started is to use the property driven factory to create instance of client with load balancer. The sample application in ribbon-httpclient shows the basic usage and is described below:
 
-h3. The properties file (sample-client.properties)
+h2. The properties file (sample-client.properties)
 
 <pre><code>
 # Max number of retries on the same server (excluding the first try)
@@ -34,3 +32,6 @@ The format of the entry is
 </code></pre>
 
 The clientName will be used later in the factory to create client. The nameSpace is configurable and is by default "ribbon". The common property name is available in "CommonClientConfigKey":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/config/CommonClientConfigKey.html
+
+The properties can be also defined as system properties, or in any property source loaded by "Archaius":https://github.com/Netflix/archaius.
+
