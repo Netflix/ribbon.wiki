@@ -31,7 +31,7 @@ The format of the entry is
 <clientName>.<nameSpace>.<propertyName>=<value>
 </code></pre>
 
-The clientName will be used later in the factory to create client. The nameSpace is configurable and is by default "ribbon". The common property name is available in "CommonClientConfigKey":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/config/CommonClientConfigKey.html
+The clientName will be used later in the factory to create client. The nameSpace is configurable and is by default "ribbon". The common property name is available in "CommonClientConfigKey":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/config/CommonClientConfigKey.html.
 
 The properties can be also defined as system properties, or in any property source loaded by "Archaius":https://github.com/Netflix/archaius.
 
