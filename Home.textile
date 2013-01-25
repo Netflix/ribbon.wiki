@@ -15,4 +15,4 @@ There are three sub projects:
 
 * ribbon-core: includes load balancer and client interface definitions, common load balancer implementations, integration of client with load balancers and client factory.
 * ribbon-eureka: includes load balancer implementations based on "Eureka":https://github.com/Netflix/eureka client, which is the library for service registration and discovery.
-* ribbon-httpclient: includes the implementation of REST client integrated with load balancers.
+* ribbon-httpclient: includes the JSR-311 based implementation of REST client integrated with load balancers.
