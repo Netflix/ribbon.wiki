@@ -2,7 +2,7 @@ h2. Getting Started
 
 The simplest way to get started is to use the property driven factory to create instance of client with load balancer. The sample application in ribbon-httpclient shows the basic usage and is described below:
 
-{code}
+<pre><code>
 # Max number of retries on the same server (excluding the first try)
 sample-client.ribbon.MaxAutoRetries=1
 
@@ -24,4 +24,4 @@ sample-client.ribbon.ReadTimeout=3000
 # Initial list of servers, can be changed via Archaius dynamic property at runtime
 sample-client.ribbon.listOfServers=www.microsoft.com:80,www.yahoo.com:80,www.google.com:80
 
-{code}
+</code></pre>
