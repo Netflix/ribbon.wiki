@@ -60,3 +60,7 @@ h2. The code
         System.out.println(lb.getLoadBalancerStats()); // 7
 	}
 ```
+
+Notes:
+
+# Load the properties file using "Archaius ConfigurationManager":http://netflix.github.com/archaius/javadoc/com/netflix/config/ConfigurationManager.html.
