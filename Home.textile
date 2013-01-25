@@ -9,7 +9,7 @@ Ribbon provides the following features:
 * Built-in failure resiliency
 * Cloud enabled
 * Clients integrated with load balancers
-* Configuration based client factory
+* "Archaius":https://github.com/Netflix/archaius configuration driven client factory
 
 There are three sub projects:
 
