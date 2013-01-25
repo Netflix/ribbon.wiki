@@ -1,3 +1,5 @@
 * [[Features]]
 * [[Getting Started]]
+* Javadoc
+** "ribbon-core":http://netflix.github.com/ribbon/ribbon-core-javadoc/index.html
 
