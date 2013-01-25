@@ -2,4 +2,5 @@
 * [[Getting Started]]
 * Javadoc
 ** "ribbon-core":http://netflix.github.com/ribbon/ribbon-core-javadoc/index.html
-
+** "ribbon-eureka":http://netflix.github.com/ribbon/ribbon-eureka-javadoc/index.html
+** "ribbon-httpclient":http://netflix.github.com/ribbon/ribbon-httpclient-javadoc/index.html
