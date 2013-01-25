@@ -29,6 +29,8 @@ sample-client.ribbon.listOfServers=www.microsoft.com:80,www.yahoo.com:80,www.goo
 
 The format of the entry is
 
+<pre><code>
 <clientName>.<nameSpace>.<propertyName>=<value>
+</code></pre>
 
 The clientName will be used later in the factory to create client. The nameSpace is configurable and is by default "ribbon". The common property name is available in "CommonClientConfigKey":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/config/CommonClientConfigKey.html
