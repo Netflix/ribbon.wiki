@@ -64,3 +64,9 @@ h2. The code
 Notes:
 
 # Load the properties file using "Archaius ConfigurationManager":http://netflix.github.com/archaius/javadoc/com/netflix/config/ConfigurationManager.html.
+# Use ClientFactory to create client and the load balancer.
+# Build the http request using the builder. Note that we only supply the path part ("/") of the URI. The complete URI will be computed by the client once the server is chosen by the load balancer.
+# Call client.executeWithLoadBalancer() API, not the exeucte() API.
+# Dynamically change the server pool from the configuration.
+# Wait until server list is refreshed (2 seconds refersh interval defined in properties file)
+# Print out the server stats recorded by the load balancer.
