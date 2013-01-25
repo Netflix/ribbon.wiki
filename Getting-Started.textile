@@ -70,3 +70,14 @@ Notes:
 # Dynamically change the server pool from the configuration.
 # Wait until server list is refreshed (2 seconds refersh interval defined in properties file)
 # Print out the server stats recorded by the load balancer.
+
+The load balancer stats contain lots of information for monitoring and is used as input for load balancer  algorithms. Here is an example from the output:
+
+<pre><code>
+Zone stats: {unknown=[Zone:unknown;	Instance count:2;	Active connections count: 0;	Circuit breaker tripped count: 0;	Active connections per server: 0.0;]
+},Server stats: [[Server:www.microsoft.com:80;	Zone:UNKNOWN;	Total Requests:6;	Successive connection failure:0;	Total blackout seconds:0;	Last connection made:Fri Jan 25 14:52:18 PST 2013;	First connection made: Fri Jan 25 14:52:15 PST 2013;	Active Connections:0;	total failure count in last (1000) msecs:0;	average resp time:129.83333333333334;	90 percentile resp time:0.0;	95 percentile resp time:0.0;	min resp time:33.0;	max resp time:530.0;	stddev resp time:179.30180949697325]
+, [Server:www.google.com:80;	Zone:UNKNOWN;	Total Requests:17;	Successive connection failure:0;	Total blackout seconds:0;	Last connection made:Fri Jan 25 14:52:23 PST 2013;	First connection made: Fri Jan 25 14:52:14 PST 2013;	Active Connections:0;	total failure count in last (1000) msecs:0;	average resp time:67.6470588235294;	90 percentile resp time:50.0;	95 percentile resp time:50.0;	min resp time:45.0;	max resp time:384.0;	stddev resp time:79.12234842799629]
+, [Server:www.yahoo.com:80;	Zone:UNKNOWN;	Total Requests:7;	Successive connection failure:0;	Total blackout seconds:0;	Last connection made:Fri Jan 25 14:52:18 PST 2013;	First connection made: Fri Jan 25 14:52:13 PST 2013;	Active Connections:0;	total failure count in last (1000) msecs:0;	average resp time:561.1428571428571;	90 percentile resp time:0.0;	95 percentile resp time:0.0;	min resp time:445.0;	max resp time:879.0;	stddev resp time:132.42618274930024]
+, [Server:www.linkedin.com:80;	Zone:UNKNOWN;	Total Requests:10;	Successive connection failure:0;	Total blackout seconds:0;	Last connection made:Fri Jan 25 14:52:23 PST 2013;	First connection made: Fri Jan 25 14:52:22 PST 2013;	Active Connections:0;	total failure count in last (1000) msecs:0;	average resp time:94.6;	90 percentile resp time:404.0;	95 percentile resp time:404.0;	min resp time:53.0;	max resp time:404.0;	stddev resp time:103.25037530198135]
+]
+</pre></code>
