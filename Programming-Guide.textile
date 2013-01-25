@@ -3,6 +3,7 @@ h2. Getting Started
 The simplest way to get started is to use the property driven factory to create instance of client with load balancer. The sample application in ribbon-httpclient shows the basic usage and is described below:
 
 h3. The properties file (sample-client.properties)
+
 <pre><code>
 # Max number of retries on the same server (excluding the first try)
 sample-client.ribbon.MaxAutoRetries=1
