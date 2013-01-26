@@ -3,6 +3,17 @@ h2. Integration with Eureka
 "Eureka":https://github.com/Netflix/eureka provides service discovery functionality and can be integrated with ribbon to provide dynamic list of servers. To use Eureka with ribbon, follow these steps:
 
 * Include ribbon-eureka in your dependency
-* Configure the load balancer to be DynamicServerListLoadBalancer or its sub class. This is true by default.
-* Configure the ServerList to be 
+* (Done by default) Enable the load balancer for the client and configure the load balancer to be DynamicServerListLoadBalancer or its sub class. This is true by default.
+* Configure the ServerList to be com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList
+* Configure the server refresh rate. (optional, default is 30 seconds)
 
+Here is an example
+
+<pre><code>
+myclient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList
+
+# refresh every minute 
+myclient.ribbon.ServerListRefreshInterval=60000
+</code></pre>
+
+In addition
