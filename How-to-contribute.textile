@@ -4,7 +4,7 @@ h2. Report an issue
 
 You can report bugs/suggestions using the following URL
 
-https://github.com/Netflix/archaius/issues
+https://github.com/Netflix/ribbon/issues
 
 h2. Fork and get the source
 
@@ -12,9 +12,7 @@ You should first fork the Ribbon project to your own account
 
 h2. Build
 
-Ribbon uses Gradle for build
-
-h3. Build with Gradle
+Ribbon uses Gradle for build.
 
 Once you have cloned the repo and checked out the master branch, you can use the following command to build from your working directory:
 
