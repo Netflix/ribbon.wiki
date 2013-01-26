@@ -1,3 +1,21 @@
+h2. Client Configuration Options
+
+The easiest way to configure client and load balancer is through loading properties into Archaius that conform to the specific format:
+
+<pre><code>
+<clientName>.<nameSpace>.<propertyName>=<value>
+</pre></code>
+
+By default, "ribbon" should be the nameSpace. If a property is missing the clientName, it is interpreted as a property that applies to all clients.
+
+for example
+
+<pre><code>
+ribbon.ReadTimeout=1000
+</pre></code>
+
+This will establish the default ReadTimeout property for all clients. 
+
 h2. Implement your own client with load balancer support
 
 You need to extend com.netflix.client.AbstractLoadBalancerAwareClient and implement a few methods. Specifically, IClient.execute() method should be implemented to carry out protocol specific operations.
