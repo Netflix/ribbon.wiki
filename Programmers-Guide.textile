@@ -10,7 +10,7 @@ You can define properties in a file on classpath or as system properties. If for
 
 By default, "ribbon" should be the nameSpace. 
 
-If there is no property specified for a named client, ClientFactory will still create the client and load balancer with default values for all necessary properties. The default values are specified in "DefaultClientConfigImpl":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/config/DefaultClientConfigImpl.html.
+If there is no property specified for a named client, "ClientFactory":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/ClientFactory.html will still create the client and load balancer with default values for all necessary properties. The default values are specified in "DefaultClientConfigImpl":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/config/DefaultClientConfigImpl.html.
 
 If a property is missing the clientName, it is interpreted as a property that applies to all clients.
 
