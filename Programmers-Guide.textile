@@ -22,7 +22,12 @@ ribbon.ReadTimeout=1000
 
 This will establish the default ReadTimeout property for all clients. 
 
-You can also programmatically set properties by constructing instance of DefaultClientConfigImpl and set all required properties by calling its setProperty() API. Then pass this instance together with client name to proper ClientFactory API. 
+You can also programmatically set properties by constructing instance of DefaultClientConfigImpl. Follow these steps:
+
+* Construct instance of DefaultClientConfigImpl
+* Call DefaultClientConfigImpl.loadProperties(String clientName) to load default values, and any properties that are already defined with Configuration in Archaius
+* Set all desired properties by calling DefaultClientConfigImpl.setProperty() API. 
+* Pass this instance together with client name to proper ClientFactory API. 
 
 If it is desired to have properties defined in a different name space, for example, "foo"
 
@@ -30,7 +35,7 @@ If it is desired to have properties defined in a different name space, for examp
 myclient.foo.ReadTimeout=1000
 </pre></code>
 
-you should use DefaultClientConfigImpl(String nameSpace) constructor - in this case DefaultClientConfigImpl("foo") - and pass the instance to ClientFactory.
+you should use DefaultClientConfigImpl(String nameSpace) constructor - in this case DefaultClientConfigImpl("foo") - in the first step above.
 
 ***
 
