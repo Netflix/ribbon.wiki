@@ -16,4 +16,4 @@ myclient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryE
 myclient.ribbon.ServerListRefreshInterval=60000
 </code></pre>
 
-In addition
+In addition, your need to have proper configuration files for Eureka client. See "here":https://github.com/Netflix/eureka/wiki/Getting-started-with-Eureka.
