@@ -6,6 +6,8 @@ The easiest way to configure client and load balancer is through loading propert
 <clientName>.<nameSpace>.<propertyName>=<value>
 </pre></code>
 
+You can define properties in a file on classpath or as system properties. If former, ConfigurationManager.loadPropertiesFromResources() API should be called to load the file.
+
 By default, "ribbon" should be the nameSpace. 
 
 If there is no property specified for a named client, ClientFactory will still create the client and load balancer with default values for all necessary properties. The default values are specified in "DefaultClientConfigImpl":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/config/DefaultClientConfigImpl.html.
@@ -20,7 +22,15 @@ ribbon.ReadTimeout=1000
 
 This will establish the default ReadTimeout property for all clients. 
 
-You can also programmatically set 
+You can also programmatically set properties by constructing instance of DefaultClientConfigImpl and set all required properties by calling its setProperty() API. Then pass this instance together with client name to proper ClientFactory API. 
+
+If it is desired to have properties defined in a different name space, for example, "foo"
+
+<pre><code>
+myclient.foo.ReadTimeout=1000
+</pre></code>
+
+you should use DefaultClientConfigImpl(String nameSpace) constructor - in this case DefaultClientConfigImpl("foo") - and pass the instance to ClientFactory.
 
 ***
 
