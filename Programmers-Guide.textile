@@ -57,6 +57,7 @@ h2. Integration with Eureka
 * (Done by default) Enable the load balancer for the client and configure the load balancer to be DynamicServerListLoadBalancer or its sub class. This is true by default.
 * Configure the ServerList to be com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList
 * Configure the server refresh rate. (optional, default is 30 seconds)
+* Configure the server's virtual address ("Vip Address") for the client and make sure it matches the server's "Vip Address" it uses to register with Eureka server.
 
 Here is an example
 
@@ -65,6 +66,9 @@ myclient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryE
 
 # refresh every minute 
 myclient.ribbon.ServerListRefreshInterval=60000
+
+# movieservice is the virtual address that the target server(s) uses to register with Eureka server
+myclient.ribbon.DeploymentContextBasedVipAddresses=movieservice
 </code></pre>
 
 In addition, your need to have proper configuration files for Eureka client. See "here":https://github.com/Netflix/eureka/wiki/Getting-started-with-Eureka.
