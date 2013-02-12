@@ -45,6 +45,13 @@ You need to extend "com.netflix.client.AbstractLoadBalancerAwareClient":http://n
 
 AbstractLoadBalancerAwareClient takes care of the load balancer integration, retry logic, and collection of statistics that is used as input to load balancer algorithms and for monitoring.
 
+The client application needs to define this property for its configuration
+
+<pre><code>
+<clientName>.<nameSpace>.ClientClassName=<Your implementation class name>
+</pre></code>
+
+Then the client application can get an instance of the client by using appropriate APIs from "ClientFactory":http://netflix.github.com/ribbon/ribbon-core-javadoc/com/netflix/client/ClientFactory.html
 
 ***
 
