@@ -48,9 +48,35 @@ Extend DefaultClientConfigImpl and override the method getNameSpace(), e.g.,
 
 ```java
 public class MyClientConfig extends DefaultClientConfigImpl {
-
+    // ...
+    public String getNameSpace() {
+        return "foo";
+    }
 }
 ```
+
+Assuming all your properties are defined as myclient.foo.*, you can use the following ClientFactory API to create the client:
+
+```java
+    MyClient client = (MyClient) ClientFactory.createNamedClient("myclient", MyClientConfig.class);
+```
+
+h3. Option 2
+
+Use DefaultClientConfigImpl but change its name space from the default. For example, we have the client
+with the name "myclient" and its properties are defined in name space "foo":
+
+```java
+    DefaultClientConfigImpl clientConfig = new DefaultClientConfigImpl("foo");
+    clientConfig.loadProperites("myclient");
+    MyClient client = (MyClient) ClientFactory.registerClientFromProperties("myclient", clientConfig);
+```
+
+***
+
+
+
+
 
 h2. Implement your own client with load balancer support
 
