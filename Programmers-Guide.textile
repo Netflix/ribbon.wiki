@@ -38,6 +38,19 @@ you should use getClientConfigWithDefaultValues(String clientName, String nameSp
 
 ***
 
+h2. Use non-default property name space with ClientFactory
+
+If you want to use a property name space other than "ribbon", and utilize ClientFactory APIs to create client or load balancer, there are several ways:
+
+h3. Option 1
+
+Extend DefaultClientConfigImpl and override the method getNameSpace(), e.g.,
+
+```java
+public class MyClientConfig extends DefaultClientConfigImpl {
+
+}
+```
 
 h2. Implement your own client with load balancer support
 
