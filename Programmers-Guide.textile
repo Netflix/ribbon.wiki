@@ -116,4 +116,4 @@ myclient.ribbon.ServerListRefreshInterval=60000
 myclient.ribbon.DeploymentContextBasedVipAddresses=movieservice
 </code></pre>
 
-In addition, your need to have proper configuration files for Eureka client. See "here":https://github.com/Netflix/eureka/wiki/Getting-started-with-Eureka.
+In addition, your need to have proper configuration files for Eureka client. See "here":https://github.com/Netflix/eureka/wiki/Configuring-Eureka.
