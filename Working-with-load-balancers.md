@@ -54,3 +54,6 @@ niws.loadbalancer.<clientName>.circuitTripMaxTimeoutSeconds
 <clientName>.<clientConfigNameSpace>.ActiveConnectionsLimit
 ```
 
+### WeightedResponseTimeRule
+
+For this rule, each server is given a weight according to its average response time. The longer the response time, the less weight it will get. The rule randomly picks a server where the possibility is determined by server's weight.
