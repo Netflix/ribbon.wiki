@@ -15,4 +15,5 @@ h1. Components of load balancer
 
 * Rule - a logic component to determine which server to return from a list
 * Ping - a component running in background to ensure liveness of servers
-* Server list - this can be static or dynamic. If it is dynamic, a background thread will refresh and filter the list at certain interval
+* Server list - this can be static or dynamic. If it is dynamic (as used by DynamicServerListLoadBalancer), a background thread will refresh and filter the list at certain interval
+
