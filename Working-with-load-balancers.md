@@ -27,6 +27,8 @@ NIWSServerListClassName
 NIWSServerListFilterClassName
 ```
 
+The behavior of these components are often runtime changeable by changing a property via [Archaius](https://github.com/Netflix/archaius)
+
 ## Common rules
 
 ### RoundRobinRule
@@ -35,7 +37,20 @@ This rule simply choose servers by round robin. It is often used as the default 
 
 ### AvailabilityFilteringRule
 
-This rule will skip servers that are deemed "circuit tripped".
+This rule will skip servers that are deemed "circuit tripped" or with high concurrent connection count.
 
 By default, an instance is circuit tripped if the RestClient fails to make a connection to it for the last three times. Once an instance is circuit tripped, it will remain in this state for 30 seconds before the circuit is deemed as closed again. However, if it continues to fail connections, it will become "circuit tripped" again and the wait time for it to become "circuit closed" will increase exponentially to the number of consecutive failures. 
+
+The following properties can be set via [Archaius](https://github.com/Netflix/archaius):
+
+```
+# successive connection failures threshold to put the server in circuit tripped state, default 3
+niws.loadbalancer.<clientName>.connectionFailureCountThreshold
+
+# Maximal period that an instance can remain in "unusable" state regardless of the exponential increase, default 30
+niws.loadbalancer.<clientName>.circuitTripMaxTimeoutSeconds
+
+# threshold of concurrent connections count to skip the server, default is Integer.MAX_INT
+<clientName>.<clientConfigNameSpace>.ActiveConnectionsLimit
+```
 
