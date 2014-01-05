@@ -41,7 +41,7 @@ This rule will skip servers that are deemed "circuit tripped" or with high concu
 
 By default, an instance is circuit tripped if the RestClient fails to make a connection to it for the last three times. Once an instance is circuit tripped, it will remain in this state for 30 seconds before the circuit is deemed as closed again. However, if it continues to fail connections, it will become "circuit tripped" again and the wait time for it to become "circuit closed" will increase exponentially to the number of consecutive failures. 
 
-The following properties can be set via [Archaius](https://github.com/Netflix/archaius):
+The following properties can be set via [Archaius](https://github.com/Netflix/archaius) `ConfigurationManager`:
 
 ```
 # successive connection failures threshold to put the server in circuit tripped state, default 3
