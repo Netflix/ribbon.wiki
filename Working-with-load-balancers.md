@@ -85,3 +85,28 @@ myClient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryE
 # the server must register itself with Eureka server with VipAddress "myservice"
 myClient.ribbon.DeploymentContextBasedVipAddresses=myservice
 ```
+
+## ServerListFilter
+
+ServerListFilter is a component used by `DynamicServerListLoadBalancer` to filter the servers returned from a ServerList implementations. There are two implementations of ServerListFilter in Ribbon:
+
+### ZoneAffinityServerListFilter
+
+Filters out the servers that are not in the same zone as the client, unless there are not servers available in the client zone. This filter can be enabled by specifying the following properties (assuming client name is "myclient" and client property namespace is "ribbon"):
+
+```
+myclient.ribbon.EnableZoneAffinity=true
+```
+
+### ServerListSubsetFilter
+
+This filter makes sure that the client only sees a fixed subset of overall servers returned by the ServerList implementation. It can also replace servers in the subset of poor availability with new servers periodically. To enable this filter, specify the following properties
+
+```
+myClient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList 
+# the server must register itself with Eureka server with VipAddress "myservice"
+myClient.ribbon.DeploymentContextBasedVipAddresses=myservice
+myClient.ribbon.NIWSServerListFilterClassName=com.netflix.loadbalancer.ServerListSubsetFilter
+# only show client 5 servers. default is 20.
+myClient.ribbon.ServerListSubsetFilter.size=5
+```
