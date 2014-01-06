@@ -75,3 +75,13 @@ sample-client.ribbon.listOfServers=www.microsoft.com:80,www.yahoo.com:80,www.goo
 ```
 
 If the property is dynamically changed, the list of servers will also change for the load balancer.
+
+### DiscoveryEnabledNIWSServerList
+
+This ServerList implementation gets the server list from [Eureka](https://github.com/netflix/Eureka) client. The server cluster must be identified via VipAddress in a property. For example
+
+```
+myClient.ribbon.NIWSServerListClassName=com.netflix.niws.loadbalancer.DiscoveryEnabledNIWSServerList 
+# the server must register itself with Eureka server with VipAddress "myservice"
+myClient.ribbon.DeploymentContextBasedVipAddresses=myservice
+```
