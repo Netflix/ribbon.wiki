@@ -58,6 +58,12 @@ niws.loadbalancer.<clientName>.circuitTripMaxTimeoutSeconds
 
 For this rule, each server is given a weight according to its average response time. The longer the response time, the less weight it will get. The rule randomly picks a server where the possibility is determined by server's weight.
 
+To enable WeightedResponseTimeRule, set it with the load balancer via API or set the following property 
+
+```
+<clientName>.<clientConfigNameSpace>.NFLoadBalancerRuleClassName=com.netflix.loadbalancer.WeightedResponseTimeRule
+```
+
 ## ServerList
 
 ### Adhoc static server list
