@@ -11,6 +11,8 @@ Certain load balancers can also provide advanced features like
 * Keeping statistics of servers and avoid servers with high latency or frequent failures
 * Keeping statistics of zones and avoid zones that might be in outage
 
+Utilizing the advanced features requires using one of the client provided in Ribbon as it has integration with load balancer and provides input to the load balancer statistics.
+
 ## Components of load balancer
 
 * Rule - a logic component to determine which server to return from a list
