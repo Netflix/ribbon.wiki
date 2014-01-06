@@ -1,6 +1,7 @@
 * [[Features]]
 * [[Getting Started]]
 * [[Programmers Guide]]
+* [[Working with load balancers]]
 * [[How to contribute]]
 * Javadoc
 ** "ribbon-core":http://netflix.github.com/ribbon/ribbon-core-javadoc/index.html
