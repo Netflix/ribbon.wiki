@@ -15,7 +15,7 @@ Certain load balancers can also provide advanced features like
 
 * Rule - a logic component to determine which server to return from a list
 * Ping - a component running in background to ensure liveness of servers
-* Server list - this can be static or dynamic. If it is dynamic (as used by `DynamicServerListLoadBalancer`), a background thread will refresh and filter the list at certain interval
+* ServerList - this can be static or dynamic. If it is dynamic (as used by `DynamicServerListLoadBalancer`), a background thread will refresh and filter the list at certain interval
 
 These components can be either set programmatically or be part of client configuration properties and created via reflection. These are the related properties names (should be prefixed by `<clientName>.<nameSpace>.` in the property file):
 
@@ -57,3 +57,21 @@ niws.loadbalancer.<clientName>.circuitTripMaxTimeoutSeconds
 ### WeightedResponseTimeRule
 
 For this rule, each server is given a weight according to its average response time. The longer the response time, the less weight it will get. The rule randomly picks a server where the possibility is determined by server's weight.
+
+## ServerList
+
+### Adhoc static server list
+
+You can always set a static list of servers programatially with BaseLoadBalancer or its subclasses with the API `BaseLoadBalancer.setServersList()`
+
+### ConfigurationBasedServerList
+
+This is the default ServerList implementation for a load balancer.
+
+You can set the list of servers as a property with Archaius ConfigurationManager. For example
+
+```
+sample-client.ribbon.listOfServers=www.microsoft.com:80,www.yahoo.com:80,www.google.com:80
+```
+
+If the property is dynamically changed, the list of servers will also change for the load balancer.
