@@ -36,7 +36,7 @@ h3. Step 3: Create RequestBuilder and supply values for variables
 
 You can also supply the content of the Http request if it is request with payload like a POST request.
 
-h4. Invoke RibbonRequest API
+h3. Step 4: Invoke RibbonRequest API
 
 ```java
     Observable<ByteBuf> result = request.observe();
