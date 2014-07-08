@@ -9,6 +9,8 @@ HttpResourceGroup httpResourceGroup = Ribbon.createHttpResourceGroup("movieServi
                     .withConfigurationBasedServerList("localhost:" + RxMovieServer.DEFAULT_PORT));
 ```
 
+The HttpResourceGroup is used to govern common attributes (like ClientOptions) that will be shared by HttpRequestTemplate created from it.
+
 h3. Step 2: Create an HttpRequestTemplate from HttpResourceGroup
 
 ```java
