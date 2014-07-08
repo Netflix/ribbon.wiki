@@ -1,0 +1,25 @@
+Using ribbon APIs, you can access HTTP resource (typically a REST endpoint on a server like http://localhost:/foo) programmatically using RequestTemplate
+
+h3. Step 1: Create an HttpResourceGroup
+
+```java
+HttpResourceGroup httpResourceGroup = Ribbon.createHttpResourceGroup("movieServiceClient",
+            ClientOptions.create()
+                    .withMaxAutoRetriesNextServer(3)
+                    .withConfigurationBasedServerList("localhost:" + RxMovieServer.DEFAULT_PORT));
+```
+
+h3. Step 2: Create an HttpRequestTemplate from HttpResourceGroup
+
+```java
+HttpRequestTemplate<ByteBuf> recommendationsByUserIdTemplate = httpResourceGroup.newRequestTemplate("recommendationsByUserId", ByteBuf.class)
+            .withMethod("GET")
+            .withUriTemplate("/users/{userId}/recommendations")
+            .withHeader("X-Auth-Token", "abc")
+            .withFallbackProvider(new RecommendationServiceFallbackHandler())
+            .withResponseValidator(new RecommendationServiceResponseValidator());
+```
+
+At this step, you can specify HTTP method, URI template, cache providers, Hystrix fallback and response validator for a particular HTTP resource. The response validator is responsible for checking the HTTP response and gives indication to Hystrix whether a fallback should be served.
+
+
