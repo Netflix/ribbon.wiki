@@ -26,12 +26,19 @@ At this step, you can specify HTTP method, URI template, cache providers, Hystri
 
 Note that you use variable name like "{id}" instead of its real value in all APIs that support template. These variables will be later substituted with real values when the actual request is created.
 
-h3. Create RequestBuilder and supply values for variables
+h3. Step 3: Create RequestBuilder and supply values for variables
 
 ```java
-    recommendationsByUserIdTemplate.requestBuilder()
+    RibbonRequest<ByteBuf> request = recommendationsByUserIdTemplate.requestBuilder()
                         .withRequestProperty("userId", TEST_USER)
                         .build();
 ```
 
 You can also supply the content of the Http request if it is request with payload like a POST request.
+
+h4. Invoke RibbonRequest API
+
+```java
+    Observable<ByteBuf> result = request.observe();
+```
+
