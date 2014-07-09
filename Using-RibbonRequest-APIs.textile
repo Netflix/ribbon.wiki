@@ -1,3 +1,0 @@
-The following APIs are available in RibbonRequest:
-
-* 
