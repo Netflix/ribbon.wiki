@@ -16,7 +16,7 @@ Non blocking API that returns an [Observable](https://github.com/Netflix/RxJava/
 ***
 
 <pre><code>Observable<T> toObservable()</code></pre>
-Non blocking API that returns an [Observable](https://github.com/Netflix/RxJava/wiki/Observable). The execution is not started until the returned Observable is subscribed to
+Non blocking API that returns an [Observable](https://github.com/Netflix/RxJava/wiki/Observable). The execution is not started until the returned Observable is subscribed to.
 
 ***
 
