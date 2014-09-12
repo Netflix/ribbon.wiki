@@ -10,6 +10,8 @@ public interface MovieService {
 }
 ```
 
+The interface definition tells Ribbon to make a GET request to the URI and replace `{userId}` with actual value of `userId` passed into the method call.
+
 The application can create an instance of ```MovieService``` and invoke its method:
 
 ```java
