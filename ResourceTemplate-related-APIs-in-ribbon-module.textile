@@ -14,12 +14,13 @@ The HttpResourceGroup is used to govern common attributes (like ClientOptions) t
 h3. Step 2: Create an HttpRequestTemplate from HttpResourceGroup
 
 ```java
-HttpRequestTemplate<ByteBuf> recommendationsByUserIdTemplate = httpResourceGroup.newRequestTemplate("recommendationsByUserId", ByteBuf.class)
+HttpRequestTemplate<ByteBuf> recommendationsByUserIdTemplate = httpResourceGroup.newTemplateBuilder("recommendationsByUserId", ByteBuf.class)
             .withMethod("GET")
             .withUriTemplate("/users/{userId}/recommendations")
             .withHeader("X-Auth-Token", "abc")
             .withFallbackProvider(new RecommendationServiceFallbackHandler())
-            .withResponseValidator(new RecommendationServiceResponseValidator());
+            .withResponseValidator(new RecommendationServiceResponseValidator())
+            .build();
 ```
 
 At this step, you can specify HTTP method, URI template, cache providers, Hystrix fallback and response validator for a particular HTTP resource. The response validator is responsible for checking the HTTP response and gives indication to Hystrix whether a fallback should be served. 
